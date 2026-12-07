@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b2623">
+  <meta name="description" content="عدّادي — تطبيق مجاني لتقدير فاتورة الكهرباء ومتابعة الاستهلاك وحساب استهلاك الأجهزة في سوريا.">
+  <title>عدّادي | احسب استهلاكك بوضوح</title>
+  <style>
+    :root{
+      --bg:#081a19;--bg2:#0e2926;--panel:#10332e;--panel2:#143e37;
+      --mint:#75d6bd;--mint2:#b8f1df;--gold:#e4bb68;--cream:#f3f6ed;
+      --muted:#b7c9c1;--line:#ffffff20;--ink:#09221e;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:radial-gradient(ellipse at 85% -10%,#1d5b4e 0,transparent 42%),var(--bg);color:var(--cream);font-family:Tahoma,Arial,sans-serif;line-height:1.85}
+    a{color:inherit}
+    .wrap{width:min(1120px,calc(100% - 36px));margin-inline:auto}
+    header{padding:21px 0;border-bottom:1px solid var(--line)}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:14px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:900;font-size:1.2rem;color:var(--mint2)}
+    .brand-mark{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,var(--mint2),var(--gold));color:var(--ink);font-size:27px;box-shadow:0 10px 24px #0005}
+    .nav-links{display:flex;gap:22px;color:var(--muted);font-size:.92rem}
+    .nav-links a{text-decoration:none}
+    .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:42px;align-items:center;padding:65px 0 74px}
+    .pill{display:inline-flex;align-items:center;gap:8px;padding:5px 14px;border:1px solid #75d6bd55;border-radius:999px;background:#75d6bd14;color:var(--mint2);font-size:.88rem;font-weight:700}
+    h1{font-size:clamp(2.5rem,6vw,4.7rem);line-height:1.18;color:var(--mint2);margin:18px 0}
+    .lead{max-width:660px;color:var(--muted);font-size:1.12rem}
+    .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:27px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 22px;border-radius:15px;font-weight:800;text-decoration:none;transition:transform .16s,box-shadow .16s;border:1px solid transparent;cursor:pointer}
+    .btn:hover{transform:translateY(-2px)}
+    .primary{background:linear-gradient(135deg,var(--mint2),var(--mint));color:var(--ink);box-shadow:0 12px 28px #0004}
+    .secondary{background:#ffffff0b;border-color:#ffffff30;color:var(--cream)}
+    .download-state{margin-top:15px;color:var(--muted);font-size:.9rem}
+    .download-state strong{color:var(--gold)}
+    .phone-wrap{display:flex;justify-content:center}
+    .phone{width:min(300px,100%);min-height:510px;padding:13px;border-radius:36px;background:linear-gradient(145deg,#d9eee2,#9cc9b9);border:6px solid #163b33;box-shadow:0 28px 75px #0008;transform:rotate(-2deg)}
+    .phone-screen{min-height:472px;border-radius:25px;padding:19px 16px;background:#f8fbf6;color:#12372f}
+    .phone-head{display:flex;justify-content:space-between;align-items:center;font-weight:900}
+    .phone-sub{color:#647d73;font-size:.72rem}
+    .phone-result{margin-top:25px;padding:18px 14px;border-radius:20px;background:#0d5549;color:#effbf4;text-align:center}
+    .phone-result small{display:block;color:#bde8d9}
+    .phone-result strong{display:block;font-size:2rem;margin:5px 0}
+    .phone-currency{display:flex;gap:7px;margin:15px 0}
+    .phone-chip{flex:1;background:#e4f0e9;border-radius:99px;text-align:center;padding:5px 2px;font-size:.7rem;font-weight:700}
+    .phone-row{height:42px;margin:10px 0;border:1px solid #dce8e0;border-radius:12px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;font-size:.78rem}
+    .phone-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:24px}
+    .phone-tabs span{padding:7px 2px;text-align:center;background:#eaf3ee;border-radius:10px;font-size:.62rem;color:#315b4f}
+    .phone-tabs span:first-child{background:#0d5549;color:white}
+    section{padding:34px 0}
+    h2{color:var(--mint2);font-size:1.85rem;margin:0 0 20px}
+    .section-lead{color:var(--muted);margin:-8px 0 22px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+    .feature,.panel{background:linear-gradient(145deg,var(--panel),#0d2925);border:1px solid var(--line);border-radius:21px;padding:21px;box-shadow:0 12px 30px #0002}
+    .feature .icon{font-size:1.8rem}
+    .feature h3{margin:7px 0 4px;color:var(--cream);font-size:1.08rem}
+    .feature p,.panel p{margin:0;color:var(--muted)}
+    .tariff-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .tariff-item{background:#ffffff0a;border:1px solid var(--line);border-radius:15px;padding:15px}
+    .tariff-item span{display:block;color:var(--muted);font-size:.86rem}
+    .tariff-item strong{display:block;color:var(--gold);font-size:1.3rem;margin-top:3px}
+    .source{margin-top:13px;color:var(--muted);font-size:.84rem}
+    .source a{color:var(--mint2)}
+    .steps{display:grid;gap:12px}
+    .step{padding:15px 18px;border:1px solid var(--line);border-radius:15px;background:#ffffff09;color:var(--muted)}
+    .step b{color:var(--gold)}
+    .notice{border-right:4px solid var(--gold);background:#e4bb6814;padding:15px 18px;border-radius:12px;color:#e8dfc7;font-size:.9rem;margin-top:17px}
+    .release-meta{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
+    .meta-chip{background:#ffffff0b;border:1px solid var(--line);border-radius:999px;padding:5px 12px;color:var(--muted);font-size:.84rem}
+    footer{margin-top:40px;padding:27px 0 35px;border-top:1px solid var(--line);color:var(--muted);text-align:center}
+    footer strong{color:var(--mint2)}
+    @media(max-width:760px){
+      .hero{grid-template-columns:1fr;padding:36px 0 50px;gap:28px}
+      .phone-wrap{grid-row:1}
+      .phone{transform:none;width:265px;min-height:470px}
+      .phone-screen{min-height:432px}
+      .nav-links{display:none}
+      .grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media(max-width:480px){
+      .wrap{width:min(100% - 28px,1120px)}
+      .grid,.tariff-grid{grid-template-columns:1fr}
+      .actions .btn{width:100%}
+      h1{font-size:2.55rem}
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <div class="brand"><span class="brand-mark">⚡</span><span>عدّادي <small style="display:block;font-size:.68rem;color:var(--muted);font-weight:500;line-height:1.2">Addadi</small></span></div>
+    <nav class="nav-links" aria-label="التنقل">
+      <a href="#features">المميزات</a><a href="#tariff">التعرفة</a><a href="#install">التثبيت</a><a href="#about">عن التطبيق</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="wrap hero">
+    <div>
+      <span class="pill">⚡ تطبيق أندرويد مجاني</span>
+      <h1>افهم استهلاكك.<br>وتابع فاتورتك بثقة.</h1>
+      <p class="lead">عدّادي يساعدك على تقدير فاتورة الكهرباء في سوريا، ومتابعة دورة الاستهلاك، وحساب استهلاك الأجهزة المنزلية، مع عرض التعرفة بالليرة السورية القديمة والجديدة.</p>
+      <div class="actions">
+        <a id="download" class="btn primary" href="#install" aria-label="تحميل تطبيق عدّادي">⬇️ تحميل التطبيق APK</a>
+        <a class="btn secondary" href="#features">اكتشف المميزات</a>
+      </div>
+      <div id="release-state" class="download-state" aria-live="polite">جارٍ التحقق من أحدث إصدار…</div>
+      <div class="release-meta">
+        <span class="meta-chip">عربي / English</span>
+        <span class="meta-chip">Android 8.0+</span>
+        <span class="meta-chip">مجاني</span>
+      </div>
+    </div>
+
+    <div class="phone-wrap" aria-label="معاينة تصميم تطبيق عدّادي">
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="phone-head"><span>⚡ عدّادي</span><span>⋯</span></div>
+          <div class="phone-sub">معاينة توضيحية · حساب فاتورة الكهرباء</div>
+          <div class="phone-result">
+            <small>قيمة الاستهلاك التقديرية</small>
+            <strong>٣٬٤٥٠</strong>
+            <small>ليرة سورية جديدة</small>
+          </div>
+          <div class="phone-currency"><div class="phone-chip">ليرة جديدة</div><div class="phone-chip">ليرة قديمة</div></div>
+          <div class="phone-row"><span>نوع الاشتراك</span><b>منزلي</b></div>
+          <div class="phone-row"><span>القراءة السابقة</span><b>١٬٢٠٠</b></div>
+          <div class="phone-row"><span>القراءة الحالية</span><b>١٬٤٥٠</b></div>
+          <div class="phone-tabs"><span>الفاتورة</span><span>دورتي</span><span>الأجهزة</span><span>التعرفة</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="features">
+    <h2>كل ما تحتاجه لمتابعة الاستهلاك</h2>
+    <p class="section-lead">أدوات عملية في تطبيق واحد، مع حفظ السجل والإعدادات على هاتفك.</p>
+    <div class="grid">
+      <article class="feature"><div class="icon">🧾</div><h3>حساب الفاتورة</h3><p>أدخل كمية الاستهلاك أو القراءتين السابقة والحالية، وشاهد تقدير التكلفة بحسب نوع الاشتراك.</p></article>
+      <article class="feature"><div class="icon">📆</div><h3>متابعة الدورة</h3><p>تابع دورة تمتد 60 يوماً، وقدّر الاستهلاك والتكلفة المتوقعة عند نهايتها.</p></article>
+      <article class="feature"><div class="icon">⚡</div><h3>حساب الأجهزة</h3><p>احسب استهلاك الأجهزة وفق قدرتها بالواط وعدد ساعات التشغيل اليومية.</p></article>
+      <article class="feature"><div class="icon">📊</div><h3>عرض التعرفة</h3><p>راجع شرائح الأسعار، ومصدر التعرفة وتاريخ آخر تحديث لها.</p></article>
+      <article class="feature"><div class="icon">💱</div><h3>ليرتان في واجهة واحدة</h3><p>بدّل بين الليرة السورية القديمة والجديدة، مع احتساب 100 ليرة قديمة = ليرة جديدة.</p></article>
+      <article class="feature"><div class="icon">🌐</div><h3>عربي وإنجليزي</h3><p>بدّل لغة الواجهة بسهولة، مع دعم اتجاه الكتابة المناسب لكل لغة.</p></article>
+    </div>
+  </section>
+
+  <section class="wrap" id="tariff">
+    <h2>التعرفة المعتمدة في التطبيق</h2>
+    <p class="section-lead">تُحمّل التعرفة من ملف إعدادات عام، ويمكن تحديث الأسعار والمصدر دون تثبيت APK جديد.</p>
+    <div class="panel">
+      <div class="tariff-grid">
+        <div class="tariff-item"><span>منزلي — أول 300 ك.و.س للدورة</span><strong id="rate-home-low">600 ل.س قديمة</strong></div>
+        <div class="tariff-item"><span>منزلي — ما فوق 300 ك.و.س</span><strong id="rate-home-high">1,400 ل.س قديمة</strong></div>
+        <div class="tariff-item"><span>المدة المرجعية للدورة</span><strong id="rate-cycle">60 يوماً</strong></div>
+        <div class="tariff-item"><span>تقدير بعض المنازل دون عداد أحادي</span><strong id="rate-estimated">400 ك.و.س</strong></div>
+      </div>
+      <div class="source" id="tariff-source">بيانات التعرفة وتاريخها تُعرض هنا بعد تحميل ملف الإعدادات.</div>
+    </div>
+    <div class="notice">التقديرات إرشادية ولا تشمل الرسوم أو الذمم السابقة، وقد تختلف الفاتورة الفعلية بحسب حالة الاشتراك والقراءات والقرارات الرسمية السارية.</div>
+  </section>
+
+  <section class="wrap" id="install">
+    <h2>التحميل والتثبيت</h2>
+    <div class="panel steps">
+      <div class="step"><b>1. حمّل ملف APK</b> من زر التحميل. سيأخذك الزر إلى أحدث إصدار رسمي منشور.</div>
+      <div class="step"><b>2. افتح الملف</b> من قائمة التنزيلات على هاتف Android.</div>
+      <div class="step"><b>3. وافق على التثبيت</b> من مُثبّت Android. قد يطلب النظام إذناً للتثبيت من المتصفح أو مدير الملفات.</div>
+      <div class="step"><b>4. حدّث مستقبلاً من التطبيق</b> عبر تبويب «التحديث»؛ سيُنزل التطبيق الإصدار ويتحقق منه قبل عرض مُثبّت Android.</div>
+    </div>
+    <div class="notice">يجب أن توافق على التثبيت في Android بنفسك. لا يجري التطبيق تحديثاً صامتاً ولا يعطّل حماية الهاتف.</div>
+  </section>
+
+  <section class="wrap" id="about">
+    <h2>عن عدّادي</h2>
+    <div class="panel">
+      <p>عدّادي تطبيق مستقل وغير رسمي لمساعدة المستخدم على متابعة استهلاك الكهرباء وتقدير التكلفة. الحسابات وسجل الفواتير محفوظة محلياً على الجهاز، ولا يحتاج الاستخدام اليومي إلى إنشاء حساب.</p>
+      <p style="margin-top:12px">للاقتراحات أو الإبلاغ عن مشكلة، استخدم صفحة Issues في مستودع التحديثات العام.</p>
+      <div class="actions"><a id="issues-link" class="btn secondary" href="https://github.com/mhmdsmans1988/Addadi-Updates/issues">اقتراح أو الإبلاغ عن مشكلة</a></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">عدّادي <strong>Addadi</strong> · تطبيق مجاني لمتابعة استهلاك الكهرباء</div>
+</footer>
+
+<script>
+const releaseApi='https://api.github.com/repos/mhmdsmans1988/Addadi-Updates/releases/latest';
+const releaseState=document.getElementById('release-state');
+const downloadButton=document.getElementById('download');
+
+fetch(releaseApi,{headers:{Accept:'application/vnd.github+json'},cache:'no-store'})
+  .then(response=>{
+    if(!response.ok)throw new Error('لا يوجد إصدار منشور بعد');
+    return response.json();
+  })
+  .then(release=>{
+    const asset=(release.assets||[]).find(item=>item.name==='Addadi.apk');
+    if(!asset)throw new Error('لم يُرفق ملف APK مع أحدث إصدار');
+    downloadButton.href=asset.browser_download_url;
+    downloadButton.textContent='⬇️ تحميل عدّادي '+release.tag_name;
+    const size=(asset.size/1024/1024).toFixed(1);
+    const date=new Date(release.published_at||release.created_at).toLocaleDateString('ar');
+    releaseState.textContent='أحدث إصدار: '+release.tag_name+' · '+size+' MB · نُشر في '+date+' · '+Number(asset.download_count||0).toLocaleString('ar')+' تنزيل';
+  })
+  .catch(error=>{
+    releaseState.textContent='سيظهر رابط التحميل هنا بعد نشر أول إصدار رسمي.';
+    downloadButton.href='#install';
+  });
+
+fetch('./tariff.json',{cache:'no-store'})
+  .then(response=>{if(!response.ok)throw new Error('tariff');return response.json();})
+  .then(data=>{
+    const fmt=n=>Number(n).toLocaleString('ar');
+    document.getElementById('rate-home-low').textContent=fmt(data.homeTierOldSyp)+' ل.س قديمة';
+    document.getElementById('rate-home-high').textContent=fmt(data.homeAboveTierOldSyp)+' ل.س قديمة';
+    document.getElementById('rate-cycle').textContent=fmt(data.cycleDays)+' يوماً';
+    document.getElementById('rate-estimated').textContent=fmt(data.estimatedHomeCycleKwhNoSinglePhaseMeter)+' ك.و.س';
+    const sourceNode=document.getElementById('tariff-source');\n    sourceNode.textContent='آخر تحديث لبيانات التعرفة: '+data.updatedAt+' · المصدر: ';\n    const sourceLink=document.createElement('a');\n    sourceLink.href=data.sourceUrl;sourceLink.target='_blank';sourceLink.rel='noopener noreferrer';sourceLink.textContent='سانا';\n    sourceNode.appendChild(sourceLink);
+  })
+  .catch(()=>{document.getElementById('tariff-source').textContent='تعذر تحميل بيانات التعرفة حالياً.';});
+</script>
+</body>
+</html>
