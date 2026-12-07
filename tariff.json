@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-08-24",
+  "sourceUrl": "https://sana.sy/locals/2553528/",
+  "cycleDays": 60,
+  "homeTierKwh": 300,
+  "homeTierOldSyp": 600,
+  "homeAboveTierOldSyp": 1400,
+  "flatRatesOldSyp": [
+    0,
+    1700,
+    1400,
+    1700,
+    1800,
+    1800
+  ],
+  "estimatedHomeCycleKwhNoSinglePhaseMeter": 400
+}
