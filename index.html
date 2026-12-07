@@ -111,8 +111,7 @@
         <a id="download" class="btn primary" href="#install" aria-label="تحميل تطبيق عدّادي">⬇️ تحميل التطبيق APK</a>
         <a class="btn secondary" href="#features">اكتشف المميزات</a>
       </div>
-      <div id="release-state" class="download-state" aria-live="polite">جارٍ التحقق من أحدث إصدار…</div>
-      <div class="release-meta">
+            <div class="release-meta">
         <span class="meta-chip">عربي / English</span>
         <span class="meta-chip">⬇️ عدد مرات التحميل: <strong id="download-count">0</strong></span>
       </div>
@@ -200,7 +199,6 @@
 
 <script>
 const releasesApi='https://api.github.com/repos/mhmdsmans1988/Addadi-Updates/releases?per_page=100';
-const releaseState=document.getElementById('release-state');
 const downloadButton=document.getElementById('download');
 const downloadCount=document.getElementById('download-count');
 
@@ -219,7 +217,6 @@ fetch(releasesApi,{headers:{Accept:'application/vnd.github+json'},cache:'no-stor
     downloadCount.textContent=totalDownloads.toLocaleString('ar');
 
     if(!apkEntries.length){
-      releaseState.textContent='سيظهر رابط التحميل هنا بعد نشر أول إصدار رسمي.';
       downloadButton.href='#install';
       return;
     }
@@ -231,11 +228,9 @@ fetch(releasesApi,{headers:{Accept:'application/vnd.github+json'},cache:'no-stor
     downloadButton.textContent='⬇️ تحميل عدّادي '+release.tag_name;
     const size=(asset.size/1024/1024).toFixed(1);
     const date=new Date(release.published_at||release.created_at).toLocaleDateString('ar');
-    releaseState.textContent='أحدث إصدار: '+release.tag_name+' · '+size+' MB · نُشر في '+date;
   })
   .catch(error=>{
     downloadCount.textContent='غير متاح';
-    releaseState.textContent='تعذر التحقق من بيانات التحميل حالياً.';
     downloadButton.href='#install';
   });
 
