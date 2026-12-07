@@ -8,13 +8,14 @@
   <title>عدّادي | احسب استهلاكك بوضوح</title>
   <style>
     :root{
-      --bg:#081a19;--bg2:#0e2926;--panel:#10332e;--panel2:#143e37;
-      --mint:#75d6bd;--mint2:#b8f1df;--gold:#e4bb68;--cream:#f3f6ed;
-      --muted:#b7c9c1;--line:#ffffff20;--ink:#09221e;
+      --bg:#1b080e;--bg2:#2b0d17;--panel:#3b1422;--panel2:#4b1a2c;
+      --mint:#dc7185;--mint2:#f3b7c2;--gold:#e7bc78;--cream:#fff2ee;
+      --muted:#d2b7bd;--line:#ffffff24;--ink:#2a0a13;
     }
     *{box-sizing:border-box}
     html{scroll-behavior:smooth}
-    body{margin:0;background:radial-gradient(ellipse at 85% -10%,#1d5b4e 0,transparent 42%),var(--bg);color:var(--cream);font-family:Tahoma,Arial,sans-serif;line-height:1.85}
+    body{margin:0;background:radial-gradient(ellipse at 85% -10%,#76263b 0,transparent 44%),radial-gradient(ellipse at 5% 75%,#4b1829 0,transparent 38%),var(--bg);color:var(--cream);font-family:Tahoma,Arial,sans-serif;line-height:1.85;isolation:isolate}
+    body::before{content:"⚡";position:fixed;inset:0;display:grid;place-items:center;z-index:-1;pointer-events:none;color:#f7dce1;opacity:.055;font-size:min(78vw,78vh);line-height:1;transform:rotate(-13deg);filter:drop-shadow(0 0 24px #f4a8b8)}
     a{color:inherit}
     .wrap{width:min(1120px,calc(100% - 36px));margin-inline:auto}
     header{padding:21px 0;border-bottom:1px solid var(--line)}
@@ -246,7 +247,11 @@ fetch('./tariff.json',{cache:'no-store'})
     document.getElementById('rate-home-high').textContent=fmt(data.homeAboveTierOldSyp)+' ل.س قديمة';
     document.getElementById('rate-cycle').textContent=fmt(data.cycleDays)+' يوماً';
     document.getElementById('rate-estimated').textContent=fmt(data.estimatedHomeCycleKwhNoSinglePhaseMeter)+' ك.و.س';
-    const sourceNode=document.getElementById('tariff-source');\n    sourceNode.textContent='آخر تحديث لبيانات التعرفة: '+data.updatedAt+' · المصدر: ';\n    const sourceLink=document.createElement('a');\n    sourceLink.href=data.sourceUrl;sourceLink.target='_blank';sourceLink.rel='noopener noreferrer';sourceLink.textContent='سانا';\n    sourceNode.appendChild(sourceLink);
+    const sourceNode=document.getElementById('tariff-source');
+    sourceNode.textContent='آخر تحديث لبيانات التعرفة: '+data.updatedAt+' · المصدر: ';
+    const sourceLink=document.createElement('a');
+    sourceLink.href=data.sourceUrl;sourceLink.target='_blank';sourceLink.rel='noopener noreferrer';sourceLink.textContent='سانا';
+    sourceNode.appendChild(sourceLink);
   })
   .catch(()=>{document.getElementById('tariff-source').textContent='تعذر تحميل بيانات التعرفة حالياً.';});
 </script>
